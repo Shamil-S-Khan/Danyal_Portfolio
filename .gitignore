@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# macOS metadata / resource forks
+.DS_Store
+._*
+
+# Duplicate / backup source files
+src/App 2.jsx
+src/styles 2.css
+
+# Empty video staging folder
+public/Videos/
