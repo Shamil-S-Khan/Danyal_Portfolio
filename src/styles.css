@@ -842,8 +842,23 @@ main {
 }
 
 .reel-cursor-active .reel-card,
-.reel-cursor-active .reel-card * {
+.reel-cursor-active .reel-card *,
+.reel-cursor-active .horizontal-card,
+.reel-cursor-active .horizontal-card * {
   cursor: none !important;
+}
+
+.reel-cursor-active video::-webkit-media-controls,
+.reel-cursor-active video::-webkit-media-controls-panel {
+  cursor: auto !important;
+}
+
+.iframe-overlay {
+  background: transparent;
+  cursor: none !important;
+  inset: 0;
+  position: absolute;
+  z-index: 5;
 }
 
 @media (max-width: 900px) {
@@ -909,6 +924,14 @@ main {
   right: 18px;
   width: 44px;
   z-index: 2;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+/* Fade out play icon on hover to prevent covering video controls */
+.reel-card:hover .reel-play,
+.horizontal-card:hover .reel-play {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 .reel-copy {
@@ -948,32 +971,120 @@ main {
   border-radius: 22px;
 }
 
-.youtube-stack {
-  display: grid;
-  gap: 48px;
-  margin-top: 126px;
-  max-width: 1180px;
+.horizontal-gallery-header {
+  margin-top: 140px;
+  text-align: center;
   width: 100%;
 }
 
-.youtube-panel {
-  display: grid;
-  gap: 14px;
+.horizontal-gallery-title {
+  color: var(--white);
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 12px;
 }
 
-.youtube-panel span {
+.horizontal-gallery-subtitle {
+  color: rgba(245, 247, 251, 0.72);
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.horizontal-grid {
+  display: grid;
+  gap: 36px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 64px;
+  max-width: 1300px;
+  width: 100%;
+}
+
+.horizontal-card {
+  border-radius: 26px;
+  color: var(--white);
+  display: grid;
+  gap: 16px;
+  position: relative;
+  transform-origin: center;
+}
+
+.horizontal-frame {
+  aspect-ratio: 16 / 9;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
+    #080a0d;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 26px;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+  position: relative;
+}
+
+.horizontal-frame::after {
+  background:
+    linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.72) 100%),
+    linear-gradient(90deg, rgba(0, 145, 255, 0.18), transparent 38%);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 180ms ease;
+}
+
+.horizontal-frame video,
+.horizontal-frame iframe {
+  background: #050608;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+  width: 100%;
+}
+
+.iframe-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.horizontal-card:not(.is-playing):hover .horizontal-frame video,
+.horizontal-card:not(.is-playing):hover .horizontal-frame iframe {
+  filter: brightness(1.12) contrast(1.04);
+  transform: scale(1.035);
+}
+
+.horizontal-copy {
+  align-items: start;
+  display: grid;
+  gap: 5px;
+  padding: 0 8px;
+}
+
+.horizontal-copy span {
   color: var(--blue);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
+  line-height: 18px;
   text-transform: uppercase;
 }
 
-.youtube-panel iframe {
-  aspect-ratio: 16 / 9;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 26px;
-  box-shadow: 0 34px 100px rgba(0, 0, 0, 0.34);
-  width: 100%;
+.horizontal-copy h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.horizontal-copy p {
+  color: rgba(245, 247, 251, 0.72);
+  font-size: 15px;
+  line-height: 22px;
+  margin: 0;
 }
 
 .faq {
@@ -1445,12 +1556,27 @@ main {
     justify-self: end;
   }
 
-  .youtube-stack {
-    gap: 34px;
-    margin-top: 74px;
+  .horizontal-gallery-header {
+    margin-top: 80px;
   }
 
-  .youtube-panel iframe {
+  .horizontal-grid {
+    gap: 32px;
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+
+  .horizontal-card {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .horizontal-copy h3 {
+    font-size: 20px;
+  }
+
+  .horizontal-frame iframe,
+  .horizontal-frame video {
     border-radius: 18px;
   }
 

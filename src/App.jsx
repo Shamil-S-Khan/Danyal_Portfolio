@@ -45,72 +45,112 @@ const clients = [
   { src: asset("client-5.jpg"), alt: "@ozairjk" },
 ];
 
-const portfolioVideos = [
+const r2Url = (path) => {
+  // Try using VITE_R2_URL from environment variables, fallback to custom domain
+  let base = import.meta.env.VITE_R2_URL || "https://media.danyalshakeel.com";
+  // Clean up any trailing /Portfolio Web or /Portfolio%20Web from the base URL
+  const cleanBase = base.replace(/\/Portfolio%20Web\/?$/, "").replace(/\/Portfolio Web\/?$/, "");
+  // Safely URL encode spaces and special characters
+  return `${cleanBase}/${encodeURIComponent(path).replace(/%2F/g, "/")}`;
+};
+
+const verticalVideos = [
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2025/07/Danyals-Portfolio-_-Video-Editing-1.mp4",
-    title: "Signature Editing Reel",
-    type: "Featured reel",
-    meta: "Pacing, sound design, cinematic rhythm",
+    src: r2Url("Tqh Sample.mp4"),
+    title: "TQH Media Sample",
+    type: "Short-form",
+    meta: "Faced Paced Typography for TQH",
     featured: true,
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2026/04/Jonas-x-Danyal-Sample.mp4",
-    title: "Jonas Sample",
-    type: "Short-form",
-    meta: "Creator retention edit",
+    src: r2Url("Portfolio Web/LEARNIFY MAY ad 1.mov"),
+    title: "Learnify Ad 1",
+    type: "Motion Graphics",
+    meta: "Motion Graphics Ad for Learnify",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2026/04/etrnl-ad.mp4",
+    src: r2Url("Portfolio Web/LEARNIFY MAY ad 2.mov"),
+    title: "Learnify Ad 2",
+    type: "Motion Graphics",
+    meta: "Motion Graphics Ad for Learnify",
+  },
+  {
+    src: r2Url("Portfolio Web/etrnl ad.mp4"),
     title: "Etrnl Ad",
     type: "Commercial",
-    meta: "Premium product pacing",
+    meta: "Retention based Premium Ad for Etrnl",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2026/04/Learnify-Jan-0.3-1.mp4",
-    title: "Learnify 0.3",
-    type: "Educational",
-    meta: "Clear motion and emphasis",
+    src: r2Url("Portfolio Web/GIXXER final .mov"),
+    title: "Gixxer Final",
+    type: "Cinematic",
+    meta: "Fast paced cinematic sequence",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2026/04/Learnify-Jan-0.1.mp4",
-    title: "Learnify 0.1",
-    type: "Educational",
-    meta: "Tight visual storytelling",
+    src: r2Url("Jonas x Danyal Sample.mp4"),
+    title: "Jonas x Danyal Sample",
+    type: "Cinematic Edit",
+    meta: "Cinematic Edit",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2025/07/29-Dec-2024-Vid-1-Subs.mp4#t=,259",
-    title: "Subtitled Story Cut",
-    type: "Captioned reel",
-    meta: "Retention-first subtitles",
+    src: r2Url("Portfolio Web/Japan Highlights.mp4"),
+    title: "Japan Highlight",
+    type: "Cinematic Edit",
+    meta: "Cinematic Edit",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2025/07/Sprint-Training-Blue-Subtitles-Subs.mp4",
-    title: "Sprint Training",
-    type: "Fitness reel",
-    meta: "Fast cuts and kinetic captions",
+    src: r2Url("Portfolio Web/FitStop Highlight 1.mp4"),
+    title: "Fitstop Highlight 1",
+    type: "Cinematic Edit",
+    meta: "Cinematic Edit",
   },
   {
-    src: "https://danyalshakeel.com/wp-content/uploads/2025/07/Nutrition-Protein-Calories-Cap-Without-Broll.mp4",
-    title: "Nutrition Breakdown",
-    type: "Explainer",
-    meta: "Clean educational flow",
-  },
-  {
-    src: "https://danyalshakeel.com/wp-content/uploads/2025/07/Strength-Workout-Hybrid-Program.mp4",
-    title: "Hybrid Strength",
-    type: "Fitness system",
-    meta: "Structured training story",
+    src: r2Url("Portfolio Web/Fitstop Cinematic Logo Slice.mp4"),
+    title: "Fitstop Cinematic Logo",
+    type: "Cinematic Edit",
+    meta: "Cinematic Edit",
   },
 ];
 
-const youtubeVideos = [
+const horizontalVideos = [
   {
-    title: "YouTube portfolio video",
-    src: "https://www.youtube.com/embed/Ld1gNoTD60M?start=46&end=259&rel=0",
+    src: r2Url("Portfolio Web/Deenin Final (Portf).mp4"),
+    title: "Deenin Final",
+    type: "Motion Graphics",
+    meta: "Premium Product Pitch Motion Graphics",
   },
   {
-    title: "YouTube portfolio video",
-    src: "https://www.youtube.com/embed/f6BqUAlLy3I?rel=0",
+    src: "https://www.youtube.com/embed/Ld1gNoTD60M?start=69&rel=0",
+    title: "PipeBomb Podcast",
+    type: "Podcast",
+    meta: "Long format with Diary of a CEO Intro",
+    isYouTube: true,
+  },
+  {
+    src: "https://www.youtube.com/embed/JdbL5ih1UiY?rel=0",
+    title: "OzairJK",
+    type: "YouTube Video",
+    meta: "Youtube Video For OzairJK",
+    isYouTube: true,
+  },
+  {
+    src: "https://www.youtube.com/embed/vAfAaW0VQF8?rel=0",
+    title: "Saad Bazaz",
+    type: "Podcast",
+    meta: "Informative Podcast for YT",
+    isYouTube: true,
+  },
+  {
+    src: r2Url("Portfolio Web/3D Try Solitude Sfx.mp4"),
+    title: "3D Try Solitude",
+    type: "3D Motion",
+    meta: "Created this 3D video from scrach",
+  },
+  {
+    src: r2Url("Portfolio Web/Car Video Without Nazi light.mp4"),
+    title: "Car Video WO Nazi",
+    type: "Cinematic",
+    meta: "Firs Ever Edit of Danyal",
   },
 ];
 
@@ -312,14 +352,14 @@ function useGsapPageAnimations(rootRef, reducedMotion) {
         },
       });
 
-      gsap.from(q(".youtube-panel"), {
+      gsap.from(q(".horizontal-card"), {
         autoAlpha: 0,
         y: 72,
         stagger: 0.14,
         duration: 0.9,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: q(".youtube-stack")[0],
+          trigger: q(".horizontal-grid")[0],
           start: "top 80%",
         },
       });
@@ -884,11 +924,34 @@ function ReelCursor({ scopeRef }) {
     const onMove = (event) => {
       state.tx = event.clientX;
       state.ty = event.clientY;
-      const onReel = !!event.target.closest?.(".reel-card");
+      
+      const target = event.target;
+      const card = target.closest?.(".reel-card, .horizontal-card");
+      const isPlaying = card?.classList.contains("is-playing");
+      const video = card?.querySelector("video");
+      
+      let overControls = false;
+      if (video) {
+        const rect = video.getBoundingClientRect();
+        // Hide custom cursor and show native pointer when hovering native controls (bottom 60px of the video)
+        if (event.clientY >= rect.bottom - 60 && event.clientY <= rect.bottom) {
+          overControls = true;
+        }
+      }
+      
+      const onReel = !!card && !isPlaying && !overControls;
       setHovered(onReel);
     };
 
     const onLeave = () => setHovered(false);
+
+    const onClick = (event) => {
+      const target = event.target;
+      const card = target.closest?.(".horizontal-card");
+      if (card && card.querySelector("iframe")) {
+        setHovered(false);
+      }
+    };
 
     const tick = () => {
       if (!live) return;
@@ -903,6 +966,7 @@ function ReelCursor({ scopeRef }) {
 
     scope.addEventListener("pointermove", onMove);
     scope.addEventListener("pointerleave", onLeave);
+    scope.addEventListener("click", onClick);
     frame = requestAnimationFrame(tick);
 
     return () => {
@@ -911,6 +975,7 @@ function ReelCursor({ scopeRef }) {
       scope.classList.remove("reel-cursor-active");
       scope.removeEventListener("pointermove", onMove);
       scope.removeEventListener("pointerleave", onLeave);
+      scope.removeEventListener("click", onClick);
     };
   }, [scopeRef]);
 
@@ -922,16 +987,74 @@ function ReelCursor({ scopeRef }) {
   );
 }
 
+function HorizontalVideoCard({ video, handleVideoEnter, handleVideoLeave }) {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  return (
+    <article
+      className={`horizontal-card ${isPlaying ? "is-playing" : ""}`}
+      key={video.src}
+      onMouseEnter={!video.isYouTube ? handleVideoEnter : undefined}
+      onMouseLeave={!video.isYouTube ? handleVideoLeave : undefined}
+      data-scroll
+      data-scroll-speed="-0.005"
+    >
+      <div className="horizontal-frame" onClick={video.isYouTube ? () => setIsPlaying(true) : undefined}>
+        {video.isYouTube ? (
+          <>
+            <iframe
+              title={video.title}
+              src={isPlaying ? `${video.src}&autoplay=1` : video.src}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+            {!isPlaying && (
+              <>
+                <div className="iframe-overlay" />
+                <span className="reel-play" aria-hidden="true">
+                  <Play size={18} fill="currentColor" />
+                </span>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            <video
+              src={video.src}
+              loop
+              controls
+              muted
+              playsInline
+              preload="none"
+              controlsList="nodownload"
+              aria-label={video.title}
+            />
+            <span className="reel-play" aria-hidden="true">
+              <Play size={18} fill="currentColor" />
+            </span>
+          </>
+        )}
+      </div>
+      <div className="horizontal-copy" data-animate>
+        <span>{video.type}</span>
+        <h3>{video.title}</h3>
+        <p>{video.meta}</p>
+      </div>
+    </article>
+  );
+}
+
 function PortfolioGallery() {
-  const featured = portfolioVideos.find((video) => video.featured) || portfolioVideos[0];
-  const supportingVideos = portfolioVideos.filter((video) => video.src !== featured.src);
+  const featured = verticalVideos.find((video) => video.featured) || verticalVideos[0];
+  const supportingVideos = verticalVideos.filter((video) => video.src !== featured.src);
   const sectionRef = useRef(null);
 
   const handleVideoEnter = (event) => {
     const video = event.currentTarget.querySelector("video");
     if (!video) return;
     video.muted = true;
-    video.play().catch(() => {});
+    video.play().catch(() => { });
   };
 
   const handleVideoLeave = (event) => {
@@ -1021,18 +1144,19 @@ function PortfolioGallery() {
 
         <ReelCursor scopeRef={sectionRef} />
 
-        <div className="youtube-stack" aria-label="YouTube portfolio videos">
-          {youtubeVideos.map((video, index) => (
-            <div className="youtube-panel" key={video.src}>
-              <span>Long-form edit 0{index + 1}</span>
-              <iframe
-                title={video.title}
-                src={video.src}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
+        <div className="horizontal-gallery-header" data-animate>
+          <h3 className="horizontal-gallery-title">Long-form & Horizontal Projects</h3>
+          <p className="horizontal-gallery-subtitle">A collection of premium landscape and long-form video edits</p>
+        </div>
+
+        <div className="horizontal-grid" aria-label="Horizontal portfolio videos">
+          {horizontalVideos.map((video) => (
+            <HorizontalVideoCard
+              key={video.src}
+              video={video}
+              handleVideoEnter={handleVideoEnter}
+              handleVideoLeave={handleVideoLeave}
+            />
           ))}
         </div>
       </div>
